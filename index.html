@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anurag Singh Rajput — Portfolio</title>
+<meta name="description" content="Anurag Singh Rajput — BCA student, Python & Django developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fafafa;
+    --surface:#ffffff;
+    --border:#e6e6e9;
+    --text:#1c1c22;
+    --text-dim:#6b6b75;
+    --accent:#4353ff;
+    --accent-soft:#eef0ff;
+    --accent-dark:#2f3ad1;
+    --radius:14px;
+    --max:960px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--accent-soft); color:var(--accent-dark);}
+  .display{font-family:'Sora',sans-serif;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 24px;}
+  img,svg{display:block;}
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,250,250,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:var(--max); margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{font-family:'Sora',sans-serif; font-weight:700; font-size:17px;}
+  .nav-links{display:flex; gap:28px; list-style:none;}
+  .nav-links a{font-size:14.5px; color:var(--text-dim); font-weight:500; transition:color .15s ease;}
+  .nav-links a:hover{color:var(--accent);}
+  .nav-cta{
+    background:var(--accent); color:#fff; padding:9px 18px; border-radius:8px;
+    font-size:14px; font-weight:600; transition:background .15s ease;
+  }
+  .nav-cta:hover{background:var(--accent-dark);}
+  @media (max-width:640px){ .nav-links{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:80px 0 60px;}
+  .hero-inner{display:flex; align-items:center; gap:40px; flex-wrap:wrap;}
+  .avatar{
+    width:104px; height:104px; border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),#7b8bff);
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    font-family:'Sora',sans-serif; font-weight:700; font-size:34px;
+    flex-shrink:0;
+    box-shadow:0 10px 30px rgba(67,83,255,.25);
+  }
+  .hero-text{flex:1; min-width:280px;}
+  .eyebrow{
+    display:inline-block; font-size:13px; font-weight:600; color:var(--accent);
+    background:var(--accent-soft); padding:5px 12px; border-radius:20px; margin-bottom:14px;
+  }
+  h1.name{font-family:'Sora',sans-serif; font-weight:800; font-size:clamp(30px,4.5vw,42px); margin-bottom:10px; letter-spacing:-.01em;}
+  .role-line{color:var(--text-dim); font-size:17px; margin-bottom:22px; max-width:560px;}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 20px; border-radius:9px; font-size:14.5px; font-weight:600;
+    border:1px solid var(--border); transition:all .15s ease;
+  }
+  .btn-primary{background:var(--accent); color:#fff; border-color:var(--accent);}
+  .btn-primary:hover{background:var(--accent-dark);}
+  .btn-outline{background:var(--surface); color:var(--text);}
+  .btn-outline:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0;}
+  .section-label{
+    font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:8px;
+  }
+  h2.section-title{font-family:'Sora',sans-serif; font-weight:700; font-size:26px; margin-bottom:28px;}
+  hr.rule{border:none; height:1px; background:var(--border); margin:0 0 40px;}
+
+  /* about + education */
+  .about-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:32px;}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
+  .about-text p{color:var(--text-dim); margin-bottom:14px; font-size:15.5px;}
+  .about-text strong{color:var(--text);}
+  .card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px 24px;
+  }
+  .card .label{font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.06em; font-weight:600;}
+  .card h3{font-family:'Sora',sans-serif; font-size:17px; margin:8px 0 4px;}
+  .card p{color:var(--text-dim); font-size:14px;}
+  .badge{
+    display:inline-flex; align-items:center; gap:6px; margin-top:12px; font-size:12.5px; font-weight:600;
+    color:#0a8a4a; background:#e9f9ef; padding:4px 11px; border-radius:20px;
+  }
+  .badge::before{content:""; width:7px; height:7px; border-radius:50%; background:#1db95c;}
+
+  /* skills */
+  .skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px;}
+  .skill-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px 20px;
+  }
+  .skill-card h4{font-family:'Sora',sans-serif; font-size:14.5px; margin-bottom:10px; color:var(--text);}
+  .chip-row{display:flex; flex-wrap:wrap; gap:7px;}
+  .chip{
+    font-size:12.5px; background:var(--accent-soft); color:var(--accent-dark);
+    padding:5px 11px; border-radius:20px; font-weight:500;
+  }
+
+  /* projects */
+  .project-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:760px){.project-grid{grid-template-columns:1fr;}}
+  .proj-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px; display:flex; flex-direction:column; transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .proj-card:hover{box-shadow:0 10px 30px rgba(20,20,30,.06); transform:translateY(-2px);}
+  .proj-card h3{font-family:'Sora',sans-serif; font-size:17.5px; margin-bottom:8px;}
+  .proj-card p{color:var(--text-dim); font-size:14.5px; margin-bottom:16px; flex:1;}
+  .proj-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto;}
+  .proj-tag{font-size:11.5px; color:var(--text-dim); border:1px solid var(--border); padding:3px 9px; border-radius:6px;}
+  .more-card{
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    border:1.5px dashed var(--border); color:var(--accent); font-weight:600;
+  }
+  .more-card:hover{border-color:var(--accent); background:var(--accent-soft);}
+
+  /* certifications */
+  .cert-list{display:flex; flex-direction:column; gap:2px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;}
+  .cert-item{display:flex; align-items:center; gap:14px; padding:16px 22px; border-bottom:1px solid var(--border);}
+  .cert-item:last-child{border-bottom:none;}
+  .cert-icon{
+    width:34px; height:34px; border-radius:9px; background:var(--accent-soft); color:var(--accent);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:16px;
+  }
+  .cert-item p{font-size:14.5px; color:var(--text);}
+  .cert-item span{color:var(--text-dim); font-size:13.5px;}
+
+  /* contact / footer */
+  footer{padding:60px 0 50px; text-align:center;}
+  footer h2{font-family:'Sora',sans-serif; font-weight:700; font-size:28px; margin-bottom:12px;}
+  footer p.sub{color:var(--text-dim); margin-bottom:26px; font-size:15.5px;}
+  .footer-actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+  .copyright{margin-top:44px; color:var(--text-dim); font-size:13px;}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="brand">Anurag Singh Rajput</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero wrap" id="about">
+  <div class="hero-inner">
+    <div class="avatar">AR</div>
+    <div class="hero-text">
+      <span class="eyebrow">Open to internships</span>
+      <h1 class="name">Anurag Singh Rajput</h1>
+      <p class="role-line">BCA student at LNCT Group of Colleges, Bhopal — building practical software with Python, Django, and web technologies, with a growing focus on machine learning.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:anuragsinghrajput635@gmail.com">Email me</a>
+        <a class="btn btn-outline" href="https://github.com/Anurag-Singh-Rajput155" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/anurag-singh-rajput-4a367733b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-outline" href="tel:+919302882234">+91 93028 82234</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="education">
+    <div class="section-label">Education</div>
+    <h2 class="section-title">Where I'm learning</h2>
+    <hr class="rule">
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p><strong>What I'm building toward —</strong> a strong foundation in software development, with a growing focus on backend engineering with Django and applied machine learning.</p>
+        <p>Every project below was built to learn a specific skill by shipping something real, rather than just studying theory.</p>
+      </div>
+      <div class="card">
+        <span class="label">Degree</span>
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <p>LNCT Group of Colleges, Bhopal, Madhya Pradesh</p>
+        <span class="badge">3rd Year — 5th Semester, in progress</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-label">Skills</div>
+    <h2 class="section-title">What I work with</h2>
+    <hr class="rule">
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <h4>Programming Languages</h4>
+        <div class="chip-row"><span class="chip">Python</span><span class="chip">Java (basics)</span></div>
+      </div>
+      <div class="skill-card">
+        <h4>Web Development</h4>
+        <div class="chip-row"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+      </div>
+      <div class="skill-card">
+        <h4>Frameworks</h4>
+        <div class="chip-row"><span class="chip">Django</span></div>
+      </div>
+      <div class="skill-card">
+        <h4>Databases</h4>
+        <div class="chip-row"><span class="chip">SQL</span><span class="chip">MySQL</span></div>
+      </div>
+      <div class="skill-card">
+        <h4>Tools &amp; Platforms</h4>
+        <div class="chip-row"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-label">Projects</div>
+    <h2 class="section-title">Things I've built</h2>
+    <hr class="rule">
+    <div class="project-grid reveal">
+
+      <article class="proj-card">
+        <h3>Skill Exchange Platform</h3>
+        <p>A full-stack web app where users trade skills and knowledge directly instead of money — teach guitar, learn to code. Built user profiles, skill listings, and a matching/search system to connect learners with teachers.</p>
+        <div class="proj-tags"><span class="proj-tag">Django</span><span class="proj-tag">Python</span><span class="proj-tag">JavaScript</span><span class="proj-tag">HTML/CSS</span></div>
+      </article>
+
+      <article class="proj-card">
+        <h3>Agro AI — Smart Agricultural Assistant</h3>
+        <p>Team research project exploring how AI can support farmers — crop recommendation and disease-prediction concepts built from crop and environmental data, developed with a research group at a coaching institute.</p>
+        <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Machine Learning</span><span class="proj-tag">Team Project</span></div>
+      </article>
+
+      <article class="proj-card">
+        <h3>User Conversion Prediction</h3>
+        <p>A machine learning model that estimates how likely a user is to convert — sign up, subscribe, purchase — based on behavior and profile data. Cleaned data, engineered features, and evaluated classification models.</p>
+        <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Machine Learning</span></div>
+      </article>
+
+      <article class="proj-card">
+        <h3>Expense Tracker</h3>
+        <p>A Python app for logging daily income and expenses, categorizing transactions, and calculating running balance and spending summaries on demand.</p>
+        <div class="proj-tags"><span class="proj-tag">Python</span></div>
+      </article>
+
+      <article class="proj-card">
+        <h3>Quiz Application</h3>
+        <p>An interactive multiple-choice quiz that validates answers in real time and displays a final score — built to practice control flow and state tracking in Python.</p>
+        <div class="proj-tags"><span class="proj-tag">Python</span></div>
+      </article>
+
+      <a class="proj-card more-card" href="https://github.com/Anurag-Singh-Rajput155" target="_blank" rel="noopener">
+        <div>→ See more on GitHub</div>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="section-label">Certifications</div>
+    <h2 class="section-title">Achievements</h2>
+    <hr class="rule">
+    <div class="cert-list reveal">
+      <div class="cert-item"><span class="cert-icon">✓</span><p>AWS Cloud Practitioner Essentials — <span>Certification</span></p></div>
+      <div class="cert-item"><span class="cert-icon">✓</span><p>SQL Workshop — <span>Certificate of Completion, Learning Education Hub</span></p></div>
+      <div class="cert-item"><span class="cert-icon">✓</span><p>Certificate of Accomplishment — <span>Samartix.io</span></p></div>
+      <div class="cert-item"><span class="cert-icon">✓</span><p>Image Processing &amp; Machine Learning with Live Projects — <span>LNCT University, Bhopal</span></p></div>
+      <div class="cert-item"><span class="cert-icon">✓</span><p>HackNova 1.0 Hackathon — <span>Participant</span></p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact" class="wrap">
+  <h2>Let's work together</h2>
+  <p class="sub">Open to internships and collaborative builds — feel free to reach out.</p>
+  <div class="footer-actions">
+    <a class="btn btn-primary" href="mailto:anuragsinghrajput635@gmail.com">anuragsinghrajput635@gmail.com</a>
+    <a class="btn btn-outline" href="tel:+919302882234">+91 93028 82234</a>
+    <a class="btn btn-outline" href="https://www.linkedin.com/in/anurag-singh-rajput-4a367733b/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn btn-outline" href="https://github.com/Anurag-Singh-Rajput155" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <p class="copyright">© 2026 Anurag Singh Rajput</p>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
